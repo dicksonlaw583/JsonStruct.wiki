@@ -5,3 +5,4 @@ Welcome to the JSON Struct wiki!
 - [Configurations](Configurations)
 - [Function Listings](Function-Listings)
 - [Limitations](Limitations)
+- [Exceptions](Exceptions)
