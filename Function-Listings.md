@@ -30,3 +30,28 @@ Save the given thing into the given file as JSON.
 
 ### `jsons_save_encrypted(fname, thing, [enckey], [encfunc])`
 Save the given thing into the given file as encrypted JSON. You may optionally specify the key, and/or a custom function/script taking a string input and key and returning a string.
+
+## Conflict Mode
+
+### `jsons_conflict_mode(onOff)`
+From this point forward, decode JSON objects to plain structs (`false`) or `JsonStruct` structs (`true`).
+
+### `new JsonStruct(...)`
+You can use this if you want to encode a JSON object containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters). The constructor takes key-value pairs as arguments.
+
+Note: Instances of this class can also be returned from decoding functions if conflict mode is on.
+
+**Example (note: `score` is a GML built-in global variable and cannot be normally used as a struct key name)**
+```
+var data = new JsonStruct(
+	"name", "Alice",
+	"score", 583
+);
+var jsonstr = jsons_encode(data); //{"name":"Alice","score":583}
+```
+
+#### Methods
+- `get(key)`: Get the value stored in the given key.
+- `keys()`: Get an array of keys among entries stored in this `JsonStruct`.
+- `set(key, value)`: Set the value stored in the given key.
+- `size()`: Return the number of entries in this `JsonStruct`.

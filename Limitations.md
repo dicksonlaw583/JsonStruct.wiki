@@ -7,5 +7,5 @@
 	- Struct
 	- Undefined
 	- Boolean
-- Structs built using constructors and the `new` operator will not retain their `instanceof()` type.
+- Except for `JsonStruct`, structs built using constructors and the `new` operator will not retain their `instanceof()` type.
 - Circular references are not supported, and will crash if given as input.
