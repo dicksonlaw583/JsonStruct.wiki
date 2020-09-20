@@ -9,3 +9,24 @@
 	- Boolean
 - Except for `JsonStruct`, structs built using constructors and the `new` operator will not retain their `instanceof()` type.
 - Circular references are not supported, and will crash if given as input.
+
+## Safe Mode
+
+You must use decoding/decrypting functions ending in `_safe` to handle JSON objects containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters). If you don't do this, those keys will remain unassigned in the resulting untyped struct.
+
+Here is an example of a JSON object that requires safe-mode decoding because it conflicts with a built-in global variable name (`score`):
+```
+{
+	"name": "Alice",
+	"score": 583
+}
+```
+
+To access the `score` key, use `jsons_decode_safe()`:
+```
+var jsonData = jsons_decode_safe(@'{
+	"name": "Alice",
+	"score": 583
+}');
+show_message("Score: " + string(jsonData.get("score")));
+```
