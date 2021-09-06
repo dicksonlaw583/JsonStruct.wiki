@@ -14,6 +14,9 @@ Decode the given JSON text, but use `JsonStruct` to represent JSON objects. See:
 ### `jsons_encode(thing): string`
 Encode the given thing as JSON.
 
+### `jsons_encode_formatted(thing): string`
+Encoding the given thing as pretty-printed JSON.
+
 ### `jsons_encrypt(thing, [enckey], [encfunc])`
 Encode the given thing as JSON and return the encrypted result. You may optionally specify the key, or a custom function/script taking a string input and key and returning a string.
 
@@ -42,6 +45,9 @@ Save the given thing into the given file as JSON.
 
 ### `jsons_save_encrypted(fname, thing, [enckey], [encfunc])`
 Save the given thing into the given file as encrypted JSON. You may optionally specify the key, and/or a custom function/script taking a string input and key and returning a string.
+
+### `jsons_save_formatted(fname, thing, [indent], [maxDepth], [colon], [comma])`
+Save the given thing into the given file as pretty-printed JSON.
 
 ## Safe Mode
 
