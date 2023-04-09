@@ -12,7 +12,7 @@
 
 ## Safe Mode
 
-You must use decoding/decrypting functions ending in `_safe` to handle JSON objects containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters). If you don't do this, those keys will remain unassigned in the resulting untyped struct.
+You may use decoding/decrypting functions ending in `_safe` to handle JSON objects containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters, [forbidden variable names](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Overview%2FStruct_Forbidden_Variables.htm)).
 
 Here is an example of a JSON object that requires safe-mode decoding because it conflicts with a built-in global variable name (`score`):
 ```

@@ -52,7 +52,7 @@ Save the given thing into the given file as pretty-printed JSON.
 ## Safe Mode
 
 ### `new JsonStruct(...)`
-You can use this if you want to encode a JSON object containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters). The constructor takes key-value pairs as arguments.
+You can use this if you want to encode a JSON object containing key values that are otherwise not valid variable names (e.g. GML keywords, global variable names, non-alphanumeric-non-underscore characters, [forbidden variable names](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Overview%2FStruct_Forbidden_Variables.htm)). The constructor takes key-value pairs as arguments.
 
 Instances of this class can also be returned from decoding functions ending in `_safe`.
 
